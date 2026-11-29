@@ -20,10 +20,10 @@
   "dependencies": {
     "@fontsource-variable/saira": "5.3.0",
     "blueimp-md5": "2.19.0",
-    "chart.js": "4.5.1",
-    "vanilla-cookieconsent": "3.1.0"
+    "chart.js": "4.6.1",
+    "vanilla-cookieconsent": "3.3.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1"
+    "@playwright/test": "1.65.1"
   }
 }
