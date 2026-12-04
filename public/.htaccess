@@ -1,6 +1,5 @@
 Options -MultiViews -Indexes
 
-# OVH compresses nothing itself
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript text/plain application/json image/svg+xml image/x-icon
 </IfModule>
@@ -8,8 +7,7 @@ Options -MultiViews -Indexes
 RedirectMatch 404 (^|/)\.git(/|$)
 
 <IfModule mod_headers.c>
-    # Pages for 15 minutes: OVH sends HTML without Last-Modified or ETag, so with no-cache every visit would download
-    # the whole page. Other files no-cache: their names carry no version, so a cached old script could meet a new one.
+    # Other files no-cache: their names carry no version, so a cached old script could meet a new one
     <If "%{REQUEST_URI} =~ m#(^|/|\.html)$#">
         Header set Cache-Control "max-age=900"
     </If>
