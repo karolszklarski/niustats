@@ -5,11 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://niustats.com/privacy.html">
     <title>Privacy policy – Niu Stats</title>
-    <meta name="description" content="What data Niu Stats handles: what passes through its server, what stays in your browser, and what Google Analytics gets if you accept it.">
+    <meta name="description" content="What data Niu Stats handles: what passes through its server and what stays in your browser.">
     <link href="favicon.ico" rel="icon" sizes="32x32">
     <link href="favicon.svg" rel="icon" type="image/svg+xml">
     <link href="apple-touch-icon.png" rel="apple-touch-icon">
-    <link href="vendor/cookieconsent.css" rel="stylesheet">
     <link href="css/site.css" rel="stylesheet">
 </head>
 <body class="page-prose">
@@ -35,7 +34,6 @@
         This page explains what data Niu Stats handles, why, and what your rights are.
         In short: you can look at the example charts without giving any data.
         If you sign in, your trips are saved only in your browser, and the server stores nothing about them.
-        Google Analytics runs only if you accept it.
     </p>
 
     <h2>Who runs this site</h2>
@@ -86,45 +84,14 @@
         They are kept for the period OVHcloud sets for its hosting service.
     </p>
 
-    <h2>Statistics: Google Analytics</h2>
-    <p>
-        Google Analytics runs only if you accept it in the cookie banner.
-        It shows me how many people visit the site and which pages they read.
-        The legal basis is your consent (Article 6(1)(a) GDPR).
-        You can withdraw it at any time under "Cookie settings" at the bottom of the page, which doesn't affect what happened before.
-        Declining changes nothing on the site.
-    </p>
-    <p>
-        If you accept, Google gets the page you're on, the page you came from, your IP address, which it uses to work out your approximate location, details of your device and browser, and random identifiers from two cookies.
-        The site tells Google not to use this data for advertising.
-        Google keeps it for at most 14 months after your last visit, and may transfer it to the USA under the EU-US Data Privacy Framework.
-        More in <a href="https://policies.google.com/privacy">Google's privacy policy</a>.
-    </p>
-    <p>
-        The site doesn't give Google your login, scooters or trips.
-        If you accept, though, Google's script runs on every page, including the sign-in page, and a script on a page can technically read what's on it.
-        If you'd rather avoid that, decline.
-    </p>
-
     <h2>Cookies and browser storage</h2>
+    <p>The site sets no cookies. It keeps only this in your browser's storage:</p>
     <div class="panel cookies">
         <table>
             <thead>
             <tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Purpose</th><th scope="col">Kept for</th></tr>
             </thead>
             <tbody>
-            <tr>
-                <td data-label="Name"><code>cc_cookie</code></td>
-                <td data-label="Kind">Cookie of this site</td>
-                <td data-label="Purpose">Remembers your choice in the cookie banner</td>
-                <td data-label="Kept for">6 months</td>
-            </tr>
-            <tr>
-                <td data-label="Name"><code>_ga</code>, <code>_ga_WDN0Q9FRX8</code></td>
-                <td data-label="Kind">Cookies of Google Analytics, only if you accept it</td>
-                <td data-label="Purpose">Tell visits and visitors apart in the statistics</td>
-                <td data-label="Kept for">2 years, or until you withdraw consent</td>
-            </tr>
             <tr>
                 <td data-label="Name"><code>vehicles</code>, <code>trips</code></td>
                 <td data-label="Kind">Browser storage (<code>localStorage</code>) of this site, only if you load your data</td>
@@ -140,7 +107,6 @@
             </tbody>
         </table>
     </div>
-    <p>You can also delete or block cookies in your browser's settings.</p>
 
     <h2>Who gets your data</h2>
     <ul>
@@ -149,7 +115,7 @@
             <b>Niu</b> gets your login, password hash, token and requests, because you're signing in to your Niu account.
             It handles them as a separate controller under <a href="https://global.niu.com/privacy">its own privacy policy</a>, which says data may be transferred outside the European Union, currently to China.
         </li>
-        <li><b>Google</b> gets the data described above if you accept Google Analytics, and your messages if you write to me.</li>
+        <li><b>Google</b> gets your messages if you write to me.</li>
     </ul>
     <p>I don't sell data, and nothing here involves automated decisions about you.</p>
 
@@ -162,7 +128,7 @@
     <h2>Your rights</h2>
     <p>
         You have the right to access your data, get a copy, have it corrected or deleted, restrict how it's used, and move it elsewhere.
-        You can object to uses based on legitimate interest and withdraw consent at any time.
+        You can object to uses based on legitimate interest.
         To use these rights, write to me.
         The data in your browser is under your control: "Delete your data" on the home page removes it.
         The server keeps none of it, so I can't look it up for you.
@@ -171,15 +137,13 @@
         You can also complain to a data protection authority: in Poland, the President of the Personal Data Protection Office (Urząd Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa), or the authority in the country where you live.
     </p>
 
-    <p class="updated">Last updated: 6 November 2026.</p>
+    <p class="updated">Last updated: 4 December 2026.</p>
 </main>
 
 <footer class="links">
     <a href="https://github.com/karolszklarski/niustats">GitHub</a>
     <a href="privacy.html">Privacy policy</a>
-    <button type="button" data-cc="show-preferencesModal">Cookie settings</button>
 </footer>
 
-<script type="module" src="js/consent.js"></script>
 </body>
 </html>

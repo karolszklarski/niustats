@@ -7,8 +7,8 @@ Sign in with your Niu app account. The site downloads your trips and charts, mon
 ## Disclaimers
 
 - Your credentials are not stored anywhere. Your data (vehicles, trips) is stored only in your web browser.
-- Google Analytics runs only if you accept it in the cookie banner. Until then, a page contacts no other server, except Niu when you sign in. The [privacy policy](https://niustats.com/privacy.html) has the details.
-- A Content Security Policy tells your browser to run scripts only from this site and Google Analytics, and to connect only to this site, Niu and Google Analytics.
+- The site has no analytics scripts and sets no cookies. A page contacts no other server, except Niu when you sign in. The [privacy policy](https://niustats.com/privacy.html) has the details.
+- A Content Security Policy tells your browser to load everything only from this site, and to connect only to this site and Niu.
 - The website is not affiliated with Niu in any way. It is the result of reverse engineering the Niu mobile app. It may give wrong results or stop working at any time.
 
 ## How it works

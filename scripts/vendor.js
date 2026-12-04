@@ -9,9 +9,6 @@ export const vendorFiles = {
   'saira-latin-standard-normal.woff2': '@fontsource-variable/saira/files/saira-latin-standard-normal.woff2',
   'saira-latin-ext-standard-normal.woff2': '@fontsource-variable/saira/files/saira-latin-ext-standard-normal.woff2',
   'saira-LICENSE.txt': '@fontsource-variable/saira/LICENSE',
-  'cookieconsent.esm.js': 'vanilla-cookieconsent/dist/cookieconsent.esm.js',
-  'cookieconsent.css': 'vanilla-cookieconsent/dist/cookieconsent.css',
-  'cookieconsent-LICENSE.txt': 'vanilla-cookieconsent/LICENSE',
 };
 
 export const vendorPath = (name = '') => fileURLToPath(new URL(`../public/vendor/${name}`, import.meta.url));

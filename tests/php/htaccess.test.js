@@ -112,9 +112,7 @@ const SECURITY_HEADERS = {
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
   'content-security-policy': [
     "default-src 'self'",
-    "script-src 'self' https://www.googletagmanager.com",
-    "connect-src 'self' https://account-fk.niu.com https://app-api-fk.niu.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
-    "img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com",
+    "connect-src 'self' https://account-fk.niu.com https://app-api-fk.niu.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

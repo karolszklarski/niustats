@@ -12,7 +12,6 @@ const overflow = (page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const cssOf = (locator, property) =>
   locator.evaluate((element, property) => getComputedStyle(element)[property], property);
-const showBanner = (page) => page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
 
 for (const path of PAGES) {
   test(`${path} fits every width from 1440 to 320 px`, async ({ page }) => {
@@ -34,15 +33,14 @@ for (const path of PAGES) {
     }
   });
 
-  test(`${path} loads its styles from this site, in the right order`, async ({ page, baseURL }) => {
+  test(`${path} loads its styles from this site`, async ({ page, baseURL }) => {
     const styles = [];
     page.on('request', (request) => {
       if (request.resourceType() === 'stylesheet') styles.push(request.url());
     });
     await page.goto(path);
 
-    // Ours come last, because they set the variables of the banner's styles.
-    expect(styles).toEqual([`${baseURL}/vendor/cookieconsent.css`, `${baseURL}/css/site.css`]);
+    expect(styles).toEqual([`${baseURL}/css/site.css`]);
   });
 }
 
@@ -297,51 +295,6 @@ test.describe('the charts', () => {
   });
 });
 
-test.describe('the cookie banner', () => {
-  test.beforeEach(({ page }) => showBanner(page));
-
-  for (const [colorScheme, colors] of [['light', LIGHT], ['dark', DARK]]) {
-    test(`takes the site's look in ${colorScheme} mode`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme });
-      await page.goto('/');
-      const banner = page.locator('#cc-main .cm');
-      await expect(banner).toBeVisible();
-
-      await expect(banner).toHaveCSS('background-color', colors.panel);
-      await expect(banner.locator('.cm__title')).toHaveCSS('color', colors.text);
-      await expect(banner).toHaveCSS('font-family', /^Saira,/);
-      await expect(banner.getByRole('button', { name: 'Accept' })).toHaveCSS('font-family', /^Saira,/);
-    });
-  }
-
-  test('underlines its link, like every other link on the site', async ({ page }) => {
-    await page.goto('/');
-    const link = page.locator('#cc-main .cm').getByRole('link', { name: 'Privacy policy' });
-    await expect(link).toHaveCSS('background-size', '100% 1px');
-  });
-
-  for (const width of [390, 320]) {
-    test(`and its settings fit a width of ${width} px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 700 });
-      await page.goto('/');
-      const banner = page.locator('#cc-main .cm');
-      await expect(banner).toBeVisible();
-      const box = await banner.boundingBox();
-      expect(box.x).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width).toBeLessThanOrEqual(width);
-      expect(await overflow(page)).toBe(0);
-
-      await banner.getByRole('button', { name: 'Decline' }).click();
-      await page.getByRole('button', { name: 'Cookie settings' }).click();
-      const settings = page.locator('#cc-main .pm');
-      await expect(settings).toBeVisible();
-      const settingsBox = await settings.boundingBox();
-      expect(settingsBox.x).toBeGreaterThanOrEqual(0);
-      expect(settingsBox.x + settingsBox.width).toBeLessThanOrEqual(width);
-    });
-  }
-});
-
 test.describe('the sign-in page', () => {
   for (const width of [1440, 390, 320]) {
     test(`has fields and a button of equal width at ${width} px`, async ({ page }) => {
@@ -368,7 +321,7 @@ test.describe('the cookies table', () => {
     await page.goto('/privacy.html');
     const columns = await table(page).locator('th').allTextContents();
     const rows = await table(page).locator('tbody tr').all();
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(2);
     for (const row of rows) {
       const labels = await row.locator('td').evaluateAll((cells) => cells.map((cell) => cell.dataset.label));
       expect(labels).toEqual(columns);
@@ -393,7 +346,7 @@ test.describe('the cookies table', () => {
       expect(await cssOf(cell, 'display')).toBe('block');
       expect(await cell.evaluate((element) => getComputedStyle(element, '::before').content)).toBe('"Name"');
       expect(await table(page).evaluate((element) => element.scrollWidth - element.parentElement.clientWidth)).toBeLessThanOrEqual(0);
-      const code = await table(page).locator('code', { hasText: '_ga_WDN0Q9FRX8' }).boundingBox();
+      const code = await table(page).locator('code', { hasText: 'vehicles' }).boundingBox();
       const panel = await page.locator('.cookies').boundingBox();
       expect(code.x + code.width).toBeLessThanOrEqual(panel.x + panel.width);
     });

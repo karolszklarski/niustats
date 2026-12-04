@@ -17,7 +17,7 @@ export const test = base.extend({
     await page.context().route('**/*', (route) => {
       const url = route.request().url();
       if (url.startsWith(baseURL)) return route.continue();
-      // Anything else, Google Analytics included, never leaves the test.
+      // Anything else never leaves the test.
       return route.abort('blockedbyclient');
     });
     await use(page);

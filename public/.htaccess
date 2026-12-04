@@ -17,7 +17,7 @@ RedirectMatch 404 (^|/)\.git(/|$)
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Cross-Origin-Opener-Policy "same-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://account-fk.niu.com https://app-api-fk.niu.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header always set Content-Security-Policy "default-src 'self'; connect-src 'self' https://account-fk.niu.com https://app-api-fk.niu.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
     Header unset X-Powered-By
     Header always unset X-Powered-By
 </IfModule>

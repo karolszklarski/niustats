@@ -79,51 +79,6 @@
   }
 }
 
-:root {
-  --cc-font-family: var(--font);
-  --cc-modal-border-radius: 6px;
-  --cc-btn-border-radius: 4px;
-  --cc-bg: var(--panel);
-  --cc-primary-color: var(--text);
-  --cc-secondary-color: var(--text-2);
-  --cc-btn-primary-bg: var(--accent);
-  --cc-btn-primary-color: var(--on-accent);
-  --cc-btn-primary-border-color: var(--accent);
-  --cc-btn-primary-hover-bg: var(--accent-hover);
-  --cc-btn-primary-hover-color: var(--on-accent);
-  --cc-btn-primary-hover-border-color: var(--accent-hover);
-  --cc-btn-secondary-bg: transparent;
-  --cc-btn-secondary-color: var(--text);
-  --cc-btn-secondary-border-color: var(--line-strong);
-  --cc-btn-secondary-hover-bg: var(--line);
-  --cc-btn-secondary-hover-color: var(--text);
-  --cc-btn-secondary-hover-border-color: var(--line-strong);
-  --cc-separator-border-color: var(--line);
-  --cc-toggle-on-bg: var(--accent);
-  --cc-toggle-off-bg: var(--text-3);
-  --cc-toggle-on-knob-bg: var(--on-accent);
-  --cc-toggle-off-knob-bg: var(--panel);
-  --cc-toggle-enabled-icon-color: var(--on-accent);
-  --cc-toggle-disabled-icon-color: var(--panel);
-  --cc-toggle-readonly-bg: var(--line-strong);
-  --cc-toggle-readonly-knob-bg: var(--panel);
-  --cc-toggle-readonly-knob-icon-color: var(--line-strong);
-  --cc-section-category-border: var(--line);
-  --cc-cookie-category-block-bg: var(--bg);
-  --cc-cookie-category-block-border: var(--line);
-  --cc-cookie-category-block-hover-bg: var(--line);
-  --cc-cookie-category-block-hover-border: var(--line);
-  --cc-cookie-category-expanded-block-bg: transparent;
-  --cc-cookie-category-expanded-block-hover-bg: var(--line);
-  --cc-webkit-scrollbar-bg: var(--line);
-  --cc-webkit-scrollbar-hover-bg: var(--line-strong);
-  --cc-footer-bg: var(--bg);
-  --cc-footer-color: var(--text-2);
-  --cc-footer-border-color: var(--line);
-}
-#cc-main .cm, #cc-main .pm { border: 1px solid var(--line); }
-#cc-main a { background-size: 100% 1px; }
-
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
@@ -377,18 +332,11 @@ main { min-width: 0; padding: 16px 16px 24px; }
 #csv { min-width: 0; margin: 0; padding: 16px; overflow-x: auto; font: 13px/1.5 var(--mono); }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 8px 16px 16px; font-size: 13px; color: var(--text-2); }
-.links a, .links button {
+.links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
 
 @media (min-width: 640px) {
