@@ -77,7 +77,7 @@ test('redirects the www address to the one without www', async () => {
 });
 
 test('has browsers check every file each time, as file names carry no version', async () => {
-  for (const path of ['/', '/pull.html', '/data.html', '/js/index.js', '/vendor/chart.umd.min.js', '/favicon.ico', '/robots.txt']) {
+  for (const path of ['/', '/pull.html', '/data.html', '/js/index.js', '/vendor/chart.umd.min.js', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/robots.txt']) {
     const { status, headers } = await send(path);
     assert.equal(status, 200, path);
     assert.equal(headers['cache-control'], 'no-cache', path);
