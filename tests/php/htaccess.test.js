@@ -39,6 +39,8 @@ before(async () => {
     '--volume', `${publicPath}:/site:ro`,
     `php:${PHP_VERSION}-apache`, 'sh', '-c',
     [
+      // Debian compresses HTML, CSS and JS in the server config and the host does not, so only .htaccess may turn it on
+      ': > /etc/apache2/mods-available/deflate.conf',
       'a2enmod -q rewrite headers',
       "sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf",
       'cp -r /site/. /var/www/html/',
@@ -76,12 +78,29 @@ test('redirects the www address to the one without www', async () => {
   assert.equal(headers.location, 'https://niustats.com/pull.html');
 });
 
-test('has browsers check every file each time, as file names carry no version', async () => {
-  for (const path of ['/', '/pull.html', '/data.html', '/js/index.js', '/vendor/chart.umd.min.js', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/robots.txt']) {
+test('keeps pages for 15 minutes, as the host sends HTML without Last-Modified or ETag', async () => {
+  for (const path of ['/', '/pull.html', '/data.html']) {
+    const { status, headers } = await send(path);
+    assert.equal(status, 200, path);
+    assert.equal(headers['cache-control'], 'max-age=900', path);
+    assert.equal(headers.expires, undefined, path);
+  }
+});
+
+test('has browsers check every other file each time, as file names carry no version', async () => {
+  for (const path of ['/js/index.js', '/vendor/chart.umd.min.js', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png', '/robots.txt']) {
     const { status, headers } = await send(path);
     assert.equal(status, 200, path);
     assert.equal(headers['cache-control'], 'no-cache', path);
     assert.equal(headers.expires, undefined, path);
+  }
+});
+
+test('compresses pages, scripts and styles', async () => {
+  for (const path of ['/', '/pull.html', '/js/index.js', '/css/site.css', '/favicon.svg']) {
+    const { status, headers } = await send(path, { headers: { 'accept-encoding': 'gzip' } });
+    assert.equal(status, 200, path);
+    assert.equal(headers['content-encoding'], 'gzip', path);
   }
 });
 
