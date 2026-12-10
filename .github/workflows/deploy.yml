@@ -50,7 +50,11 @@ jobs:
             git -C "$work" remote add origin "$remote"
           fi
 
-          rsync -a --delete --exclude .git public/ "$work/"
+          rsync -a --checksum --delete --exclude .git public/ "$work/"
+          if ! diff -rq --exclude=.git public/ "$work/"; then
+            echo "::error::After rsync the branch differs from public/ (files above). Without --checksum rsync skips a file whose size and mtime (to the second) match."
+            exit 1
+          fi
           git -C "$work" add -A
 
           if git -C "$work" diff --cached --quiet; then
