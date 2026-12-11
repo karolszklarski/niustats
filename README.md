@@ -48,9 +48,9 @@ The limits convert exactly to miles, so changing units changes the figures but n
 
 ## Development
 
-The site in `public/` is plain HTML, JavaScript modules and PHP, with no build step: the files are served exactly as they are in the repository. The page scripts and the modules they share are in `public/js/`, and the styles in `public/css/site.css`. The libraries and the font the pages use are served from `public/vendor/`, copied from the npm packages pinned in `package.json` with `npm run vendor`.
+The site in `public/` is plain HTML, JavaScript modules and PHP, with no build step: the files are served exactly as they are in the repository. The libraries and the font the pages use are served from `public/vendor/`, copied from the npm packages pinned in `package.json` with `npm run vendor`.
 
-Requirements: Node.js 24, and Docker for the tests of `track.php` and `.htaccess`.
+Requirements: Node.js (version in `.nvmrc`), and Docker for the tests of `track.php` and `.htaccess`.
 
 ```sh
 npm ci
@@ -61,7 +61,7 @@ npm run serve                     # local preview at http://127.0.0.1:4326/
 
 `npm run serve` serves `public/` as static files. `track.php` needs PHP, so downloading data from Niu works only on a PHP host.
 
-The tests never contact real servers. The Niu API is stubbed in each test, and any other external request is blocked. `npm run serve` sends the Content Security Policy from `public/.htaccess`, and a browser test fails on anything the policy blocks. `track.php` is tested on PHP 8.5 in Docker, the version the site runs on, against a stub of the Niu API in the same container, and `.htaccess` on Apache with the same PHP version.
+The tests never contact real servers. The Niu API is stubbed in each test, and any other external request is blocked. `npm run serve` sends the Content Security Policy from `public/.htaccess`, and a browser test fails on anything the policy blocks. `track.php` is tested in Docker on the PHP version the site runs on, against a stub of the Niu API in the same container, and `.htaccess` on Apache with the same PHP version.
 
 ## License
 

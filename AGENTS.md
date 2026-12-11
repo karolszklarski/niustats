@@ -4,24 +4,21 @@ Niu Stats (https://niustats.com) charts battery range statistics for Niu electri
 
 This repository is public and linked from the site.
 
-## Layout
+## Rules
 
-- `public/`: the site exactly as it is served. Plain HTML, JavaScript modules and PHP, with no build step, so that what runs in the browser can be read in the repository.
-  - `index.html` with `js/index.js`: for each scooter of the trips stored in `localStorage`, or of the example data, a summary, two charts with optional distance bars, and a table of months.
-  - `pull.html` with `js/pull.js`: signs in to Niu and stores the user's scooters and trips in `localStorage`.
-  - `data.html` with `js/data.js`: the same trips as CSV.
-  - `privacy.html`: the privacy policy, with the list of browser storage.
-  - `js/niu.js`: the Niu API client. `js/stats.js`: the monthly statistics. `js/summary.js`: what the home page says about a scooter, from those statistics, and how little riding is too little. `js/storage.js`: the data in `localStorage`. `js/example.js`: the example data.
-  - `css/site.css`: all the styles. Colours are variables, redefined for dark mode, which follows the system. The charts read them in `js/index.js`.
-  - `favicon.svg`: the icon. `favicon.ico` (16, 32 and 48 px) and `apple-touch-icon.png` (180 px on white, as iOS fills transparency with black) are renderings of it.
-  - `vendor/`: the Saira font, Chart.js and blueimp-md5 (which hashes the password the way the Niu app does), with their licences. They are copies of the npm packages pinned in `package.json`, made by `npm run vendor`, never edited by hand. A unit test checks that they match the installed packages.
-  - Text that search engines should read stays in the HTML. Scripts add only the charts and the data.
-  - `track.php`: forwards trip list requests to Niu with the mobile app's `User-Agent`, which a web page cannot set. It cannot be replaced by a direct request from the browser: with a valid token, the `v3` and `v2` trip lists answer such a request with HTTP 500, although Niu allows any origin. It accepts only a page number, a serial number and a token of the expected characters, because they go into the request to Niu, and sends back only the trip fields the site uses.
-  - `.htaccess`: HTTPS and `www` redirects on the host (Apache), compression, pages cached for 15 minutes (the host sends HTML without `Last-Modified` or `ETag`, so `no-cache` would download the whole page on every visit), `no-cache` for every other file, because file names carry no version, 404 for `.git`, which a copy of the site made by hand from a Git checkout could bring along, and the security headers. Their Content Security Policy lets the pages load everything only from this site, and connect only to this site and the Niu API, because the sign-in page takes the Niu password.
-- `scripts/serve.js`: static server for local preview and for the tests. It does not run PHP. It sends the Content Security Policy from `.htaccess`, so the pages run under the same policy as on the host.
-- `tests/unit/`: `node:test` tests of the modules in `public/js/`.
-- `tests/php/`: `node:test` tests in Docker: `track.php` on PHP, with `niu-stub.php` standing in for the Niu API, and `.htaccess` on Apache.
-- `tests/e2e/`: Playwright browser tests. `fixtures.js` holds the shared setup.
+- **`public/` is served exactly as it is,** with no build step, so that what runs in the browser can be read in the repository.
+- **Text that search engines should read stays in the HTML.** Scripts add only the charts and the data.
+- **`public/vendor/` is never edited by hand:** it holds copies of the npm packages pinned in `package.json`, made by `npm run vendor`.
+- **`track.php` accepts only a page number, a serial number and a token of the expected characters,** because they go into the request to Niu, and sends back only the trip fields the site uses.
+- **The Content Security Policy lets the pages load everything only from this site, and connect only to this site and the Niu API,** because the sign-in page takes the Niu password.
+- **No consent banner,** because nothing needs consent: a page sets no cookies and contacts no server other than this site, except Niu when the visitor signs in. Libraries, styles and fonts are served from the site. A new cookie, storage key or external service goes into `privacy.html`, with a new date. A new external service also goes into the Content Security Policy in `.htaccess`, and into its test in `tests/php/htaccess.test.js`.
+- **Caching:** pages for 15 minutes, because the host sends HTML without `Last-Modified` or `ETag`, so `no-cache` would download the whole page on every visit. Every other file `no-cache`, because file names carry no version.
+
+## Pitfalls
+
+- **`track.php` cannot be replaced by a direct request from the browser:** with a valid token, the `v3` and `v2` trip lists answer such a request with HTTP 500, although Niu allows any origin. Niu expects the mobile app's `User-Agent`, which a web page cannot set.
+- **`apple-touch-icon.png` is on white,** as iOS fills transparency with black. It and `favicon.ico` are renderings of `favicon.svg`.
+- **`npm run serve` does not run PHP.** It sends the Content Security Policy from `.htaccess`, so the pages run under the same policy as on the host.
 
 ## Commands
 
@@ -29,7 +26,7 @@ This repository is public and linked from the site.
 npm ci
 npx playwright install chromium   # once
 npm test                          # test:unit, test:php (needs Docker), then test:e2e
-npm run serve                     # http://127.0.0.1:4326/
+npm run serve
 ```
 
 ## Tests
@@ -42,12 +39,12 @@ npm run serve                     # http://127.0.0.1:4326/
 ## Conventions
 
 - **Language:** English everywhere in the repository: site, code, comments, tests, documentation, commit messages.
-- **No consent banner,** because nothing needs consent: a page sets no cookies and contacts no server other than this site, except Niu when the visitor signs in. Libraries, styles and fonts are served from the site. A new cookie, storage key or external service goes into `privacy.html`, with a new date. A new external service also goes into the Content Security Policy in `.htaccess`, and into its test in `tests/php/htaccess.test.js`.
-- **Documentation:** describes what exists and why it is done this way. No roadmaps, plans or `TODO` comments.
+- **Documentation (fixed rule):** rules, their reasons, and what the code does not show (such as settings in service dashboards). Never a description of the current code or its history: that something is missing today is not a rule. No roadmaps, plans or `TODO` comments.
+- **Code comments (fixed rule):** preferably none; only for a pitfall that is easy to miss without one, never to describe the current state or decisions.
 - **Dependencies:** exact versions, released at least about two weeks earlier. GitHub Actions are pinned to commit SHAs, with the version in a comment.
 - **Commits:**
   - imperative subject line, body explaining why;
   - every commit passes the tests;
   - a bug fix comes with its regression test in the same commit.
 - **Git:** do not commit, push or create branches unless asked to.
-- **Deployment:** a push to `main` runs the tests, then `.github/workflows/deploy.yml` publishes the contents of `public/`, exactly as they are, for the web host, which runs PHP 8.5. Its publish job holds a key that can write to other sites, so it must never run code from this repository. The name of the target repository stays out of this public repository and its logs, in the `DEPLOY_REPOSITORY` secret.
+- **Deployment:** a push to `main` runs the tests, then `.github/workflows/deploy.yml` publishes the contents of `public/`, exactly as they are, for the web host. Its publish job holds a key that can write to other sites, so it must never run code from this repository. The name of the target repository stays out of this public repository and its logs, in the `DEPLOY_REPOSITORY` secret.
