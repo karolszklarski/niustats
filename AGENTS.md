@@ -17,6 +17,7 @@ This repository is public and linked from the site.
 ## Pitfalls
 
 - **`track.php` cannot be replaced by a direct request from the browser:** with a valid token, the `v3` and `v2` trip lists answer such a request with HTTP 500, although Niu allows any origin. Niu expects the mobile app's `User-Agent`, which a web page cannot set.
+- **Do not tune the faulty-trip limits by feel:** changing the extra points by just 1 skews the range up or down. Change them only on the evidence of trip data.
 - **`apple-touch-icon.png` is on white,** as iOS fills transparency with black. It and `favicon.ico` are renderings of `favicon.svg`.
 - **`npm run serve` does not run PHP.** It sends the Content Security Policy from `.htaccess`, so the pages run under the same policy as on the host.
 
@@ -32,6 +33,7 @@ npm run serve
 ## Tests
 
 - **No test contacts a real server.** The Niu API is stubbed per test, and any other external request is aborted. A test must never send real credentials.
+- **Trips in tests are synthetic.** Never commit another person's trips, or figures derived from them.
 - **`track.php` runs on the PHP version of the host** (`PHP_VERSION` in `tests/php/php-version.js`), with short tags off and every error, warning and deprecation printed, so any of them breaks the JSON answer and fails the test. Before the host moves to a new PHP version, change `PHP_VERSION` and run `npm run test:php`.
 - **Every test fails on an uncaught error in the page,** and on anything the Content Security Policy blocks.
 - **`tests/e2e/__snapshots__/`** holds the monthly statistics computed from the example data. Update a snapshot (`npx playwright test --update-snapshots`) only for an intended change in the numbers, and explain the change in the commit message.
